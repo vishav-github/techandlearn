@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checker Partner Network — Email Mockups</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f0f2f5;display:flex;height:100vh;overflow:hidden;color:#1a202c}
+
+/* ── SIDEBAR ── */
+.sidebar{width:272px;background:#fff;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid #e2e8f0;overflow:hidden}
+.sidebar-head{padding:18px 16px 14px;border-bottom:1px solid #e2e8f0;flex-shrink:0;background:#fff}
+.sidebar-head h1{font-size:12px;font-weight:700;color:#0f1f4b;letter-spacing:.6px;text-transform:uppercase}
+.sidebar-head p{font-size:11px;color:#a0aec0;margin-top:3px}
+.sidebar-scroll{overflow-y:auto;flex:1;padding:8px 0 16px}
+.sidebar-scroll::-webkit-scrollbar{width:4px}
+.sidebar-scroll::-webkit-scrollbar-thumb{background:#e2e8f0;border-radius:2px}
+.group-label{padding:14px 16px 5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#a0aec0}
+.nav-item{display:flex;align-items:center;padding:7px 14px;cursor:pointer;gap:10px;border-left:3px solid transparent;transition:background .12s}
+.nav-item:hover{background:#f7fafc}
+.nav-item.active{background:#f0f4ff}
+.nav-item.active.c-blue{border-left-color:#1a56db}
+.nav-item.active.c-indigo{border-left-color:#5c4ee5}
+.nav-item.active.c-green{border-left-color:#1a7a4a}
+.nav-item.active.c-red{border-left-color:#c0392b}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.d-blue{background:#1a56db}.d-indigo{background:#5c4ee5}.d-green{background:#1a7a4a}.d-red{background:#c0392b}
+.nav-text{flex:1;min-width:0}
+.nav-name{font-size:12px;color:#4a5568;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-code{font-size:10px;color:#a0aec0;font-family:'Courier New',monospace;margin-top:1px}
+.nav-item.active .nav-name{color:#0f1f4b;font-weight:600}
+.nav-item.active .nav-code{color:#718096}
+.nav-num{font-size:10px;color:#cbd5e0;background:#f7fafc;border:1px solid #e2e8f0;border-radius:8px;padding:1px 6px;flex-shrink:0}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{background:#fff;border-bottom:1px solid #e2e8f0;padding:11px 24px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.toolbar-name{font-size:13px;color:#1a202c;font-weight:600}
+.toolbar-code{font-size:11px;font-family:'Courier New',monospace;background:#f7fafc;color:#718096;border:1px solid #e2e8f0;padding:3px 8px;border-radius:4px}
+.toolbar-badge{font-size:10px;padding:2px 9px;border-radius:10px;color:#fff;font-weight:700;letter-spacing:.3px}
+.b-blue{background:#1a56db}.b-indigo{background:#5c4ee5}.b-green{background:#1a7a4a}.b-red{background:#c0392b}
+.toolbar-dir{font-size:11px;color:#a0aec0;margin-left:auto}
+
+.preview-wrap{flex:1;overflow-y:auto;padding:28px 32px;background:#f0f2f5}
+.preview-wrap::-webkit-scrollbar{width:6px}
+.preview-wrap::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:3px}
+
+/* subject bar */
+.subj-bar{max-width:660px;margin:0 auto 16px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:11px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.subj-icon{font-size:16px;flex-shrink:0}
+.subj-label{font-size:10px;color:#a0aec0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.subj-value{font-size:13px;color:#2d3748;font-weight:500}
+
+.panel{display:none}
+.panel.active{display:block}
+
+/* ── EMAIL SHELL ── */
+.e-wrap{background:#f0f4f8;padding:24px 16px;border-radius:10px;max-width:660px;margin:0 auto}
+.e-cont{max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif}
+.e-header{padding:20px 30px;border-radius:8px 8px 0 0;background:#0f1f4b}
+.e-logo{color:#fff;font-size:16px;font-weight:700;letter-spacing:.4px}
+.e-accent{height:4px}
+.e-body{background:#fff;padding:30px 32px;border-radius:0 0 8px 8px}
+.e-h1{font-size:20px;font-weight:700;color:#0f1f4b;margin:0 0 5px}
+.e-greet{font-size:13px;color:#4a5568;margin:0 0 16px}
+.e-ctx{font-size:14px;line-height:1.7;color:#1a202c;margin:0 0 22px}
+.e-data{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:15px 18px;margin-bottom:24px}
+.e-row{font-size:13px;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start}
+.e-row:last-child{margin:0}
+.e-lbl{color:#718096;min-width:150px;flex-shrink:0;font-size:12px;padding-top:1px;line-height:1.5}
+.e-val{color:#1a202c;font-weight:600;flex:1;word-break:break-word;line-height:1.5}
+.e-val.normal{font-weight:400;color:#374151}
+.e-hl{background:#fef2f2;border:1px solid #fecaca;border-radius:5px;padding:11px 14px;margin-top:4px}
+.e-hl .e-lbl{color:#991b1b}
+.e-hl .e-val{color:#7f1d1d;font-weight:400}
+.e-extra{margin-bottom:22px}
+.e-extra-title{font-size:13px;font-weight:700;color:#1a202c;margin:0 0 8px}
+.e-extra ul{margin:0;padding-left:18px;font-size:13px;color:#374151;line-height:2}
+.e-cta{text-align:center;margin:0 0 24px}
+.e-cta a{display:inline-block;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:12px 30px;border-radius:6px}
+.e-close{font-size:13px;color:#4a5568;line-height:1.6;margin:0}
+.e-spacer{height:20px}
+.e-foot{padding:0 8px;text-align:center;border-top:1px solid #e5e7eb;padding-top:16px;margin-top:4px}
+.e-foot p{font-size:11px;color:#9ca3af;margin:0 0 4px;line-height:1.6}
+.e-foot a{color:#6b7280;text-decoration:underline}
+.sep{color:#d1d5db;margin:0 4px}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-head">
+    <h1>PN Email Mockups</h1>
+    <p>16 templates · All groups</p>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="group-label">Opportunity / Negotiation</div>
+    <div class="nav-item c-blue active" onclick="show(0,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">New Opportunity Posted</div><div class="nav-code">pn_new_post</div></div><div class="nav-num">01</div></div>
+    <div class="nav-item c-blue" onclick="show(1,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">New Reply on Post</div><div class="nav-code">pn_new_reply</div></div><div class="nav-num">02</div></div>
+    <div class="nav-item c-blue" onclick="show(2,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">Message on Post Thread</div><div class="nav-code">pn_new_message</div></div><div class="nav-num">03</div></div>
+    <div class="nav-item c-blue" onclick="show(3,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">Deal Agreed → Originator</div><div class="nav-code">pn_deal_agreed_orig</div></div><div class="nav-num">04</div></div>
+    <div class="nav-item c-blue" onclick="show(4,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">Deal Agreed → Implementer</div><div class="nav-code">pn_deal_agreed_impl</div></div><div class="nav-num">05</div></div>
+    <div class="nav-item c-blue" onclick="show(5,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">Post Closed (Declined)</div><div class="nav-code">pn_post_closed_declined</div></div><div class="nav-num">06</div></div>
+
+    <div class="group-label">Project Operations</div>
+    <div class="nav-item c-indigo" onclick="show(6,this)"><div class="dot d-indigo"></div><div class="nav-text"><div class="nav-name">Message on Deal Thread</div><div class="nav-code">pn_deal_message</div></div><div class="nav-num">07</div></div>
+    <div class="nav-item c-indigo" onclick="show(7,this)"><div class="dot d-indigo"></div><div class="nav-text"><div class="nav-name">Orders Published</div><div class="nav-code">pn_orders_published</div></div><div class="nav-num">08</div></div>
+    <div class="nav-item c-indigo" onclick="show(8,this)"><div class="dot d-indigo"></div><div class="nav-text"><div class="nav-name">Data Pushed</div><div class="nav-code">pn_data_pushed</div></div><div class="nav-num">09</div></div>
+    <div class="nav-item c-indigo" onclick="show(9,this)"><div class="dot d-indigo"></div><div class="nav-text"><div class="nav-name">Import Confirmed</div><div class="nav-code">pn_import_confirmed</div></div><div class="nav-num">10</div></div>
+    <div class="nav-item c-red" onclick="show(10,this)"><div class="dot d-red"></div><div class="nav-text"><div class="nav-name">Import Rejected</div><div class="nav-code">pn_import_rejected</div></div><div class="nav-num">11</div></div>
+
+    <div class="group-label">Review Cycle</div>
+    <div class="nav-item c-green" onclick="show(11,this)"><div class="dot d-green"></div><div class="nav-text"><div class="nav-name">Reviews Pushed</div><div class="nav-code">pn_reviews_pushed</div></div><div class="nav-num">12</div></div>
+    <div class="nav-item c-green" onclick="show(12,this)"><div class="dot d-green"></div><div class="nav-text"><div class="nav-name">Corrected Reviews Pushed</div><div class="nav-code">pn_correction_pushed</div></div><div class="nav-num">13</div></div>
+    <div class="nav-item c-green" onclick="show(13,this)"><div class="dot d-green"></div><div class="nav-text"><div class="nav-name">Reviews Pulled</div><div class="nav-code">pn_reviews_pulled</div></div><div class="nav-num">14</div></div>
+    <div class="nav-item c-red" onclick="show(14,this)"><div class="dot d-red"></div><div class="nav-text"><div class="nav-name">Review Returned</div><div class="nav-code">pn_review_returned</div></div><div class="nav-num">15</div></div>
+
+    <div class="group-label">System</div>
+    <div class="nav-item c-blue" onclick="show(15,this)"><div class="dot d-blue"></div><div class="nav-text"><div class="nav-name">Post Auto-Closed</div><div class="nav-code">pn_post_expired</div></div><div class="nav-num">16</div></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="toolbar" id="toolbar">
+    <span class="toolbar-name" id="tb-name">New Opportunity Posted</span>
+    <span class="toolbar-code" id="tb-code">pn_new_post</span>
+    <span class="toolbar-badge b-blue" id="tb-badge">Opportunity</span>
+    <span class="toolbar-dir" id="tb-dir">Originator → All Implementers</span>
+  </div>
+  <div class="preview-wrap">
+
+<!-- ══════════════════════════════════════════════════════
+     01  pn_new_post
+══════════════════════════════════════════════════════ -->
+<div class="panel active" id="p0">
+<div class="subj-bar"><span class="subj-icon">📬</span><div><div class="subj-label">Subject</div><div class="subj-value">New opportunity: POST-2024-089 — Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">New Partnership Opportunity</div>
+    <div class="e-greet">Hello FieldWork Partners Ltd. team,</div>
+    <div class="e-ctx">Acme Research Co. has posted a new fieldwork opportunity on the Checker Partner Network. This project covers mystery shopping visits for a retail banking client across 42 branches in the Kiev region. If your company operates in this area and meets the service requirements, you're invited to submit a reply before the closing date.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Post Code</span><span class="e-val">POST-2024-089</span></div>
+      <div class="e-row"><span class="e-lbl">Posted By</span><span class="e-val">Acme Research Co.</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Country</span><span class="e-val">Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Services</span><span class="e-val">Mystery Shopping, Retail Audit</span></div>
+      <div class="e-row"><span class="e-lbl">Branches</span><span class="e-val">42 locations</span></div>
+      <div class="e-row"><span class="e-lbl">Closing Date</span><span class="e-val">January 15, 2027</span></div>
+      <div class="e-row"><span class="e-lbl">Description</span><span class="e-val normal">We are looking for a qualified partner to conduct mystery shopping visits across 42 branches in the Kiev region during Q4. Checkers must be native Ukrainian speakers with prior hospitality or banking experience. Visits must be completed within a 3-week window. Full questionnaire and branch list will be shared after the deal is agreed.</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">View Opportunity</a></div>
+    <div class="e-close">If this opportunity is a good fit, submit your reply before the closing date. You can ask questions or request more details directly in the post thread.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     02  pn_new_reply
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p1">
+<div class="subj-bar"><span class="subj-icon">💬</span><div><div class="subj-label">Subject</div><div class="subj-value">New reply on your post: POST-2024-089 — Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">New Reply Received</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. has submitted a reply to your post. Their proposal outlines capacity, geographic coverage, and execution approach. Log in to review the full reply and start a conversation if you'd like to explore further before agreeing a deal.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Post Code</span><span class="e-val">POST-2024-089</span></div>
+      <div class="e-row"><span class="e-lbl">Post Title</span><span class="e-val">Mystery Shopping Q4 Kiev Region</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Reply From</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Submitted</span><span class="e-val">3 December 2026, 14:22</span></div>
+      <div class="e-row"><span class="e-lbl">Message</span><span class="e-val normal">We are pleased to submit our proposal for the Mystery Shopping Q4 Kiev Region project. Our team has 8 years of experience executing similar programmes across Ukraine and can guarantee full coverage of all 42 branches within your timeline. We have a pool of 60 qualified native Ukrainian-speaking checkers in the Kiev region. We are ready to start immediately after deal confirmation and can provide sample reports from previous similar projects on request.</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">Review Reply</a></div>
+    <div class="e-close">Review the reply and agree a deal when you're ready to move forward. You can send follow-up questions directly in the post thread.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     03  pn_new_message  (post thread)
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p2">
+<div class="subj-bar"><span class="subj-icon">✉️</span><div><div class="subj-label">Subject</div><div class="subj-value">New message on POST-2024-089 — Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">New Message</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. sent you a message on post POST-2024-089. They are waiting for your response before they can finalise their proposal. Log in to read the full message and reply directly in the conversation thread.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Post</span><span class="e-val">POST-2024-089 — Mystery Shopping Q4 Kiev Region</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">From</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Sent</span><span class="e-val">3 December 2026, 15:08</span></div>
+      <div class="e-row"><span class="e-lbl">Message</span><span class="e-val normal">Could you clarify the expected number of checkers required per branch per visit? We want to ensure we have sufficient capacity before committing to the full scope. We'd also like to propose a pilot run of 5 branches in the first week before scaling to the full 42 — would that work within your timeline?</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">Open Conversation</a></div>
+    <div class="e-close">Log in to continue the conversation. Timely responses help keep the post competitive and the project on track.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     04  pn_deal_agreed_orig
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p3">
+<div class="subj-bar"><span class="subj-icon">🤝</span><div><div class="subj-label">Subject</div><div class="subj-value">Deal agreed — DEAL-2024-034 / PROJ-2024-056: Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">Deal Agreed</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">A deal has been agreed with FieldWork Partners Ltd. and your partner project has been automatically created. The implementer has been notified and is expecting your first batch of orders. Log in to publish orders and get the fieldwork underway.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Deal Code</span><span class="e-val">DEAL-2024-034</span></div>
+      <div class="e-row"><span class="e-lbl">Project Code</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Post</span><span class="e-val">Mystery Shopping Q4 Kiev Region</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">Branches</span><span class="e-val">42 locations</span></div>
+      <div class="e-row"><span class="e-lbl">Implementing Partner</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Agreed On</span><span class="e-val">3 December 2026, 16:45</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">Open Project</a></div>
+    <div class="e-close">Publish your first batch of orders to get the fieldwork underway. The implementer will be notified as soon as orders are available to import.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     05  pn_deal_agreed_impl
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p4">
+<div class="subj-bar"><span class="subj-icon">✅</span><div><div class="subj-label">Subject</div><div class="subj-value">Your reply was accepted — DEAL-2024-034 / PROJ-2024-056: Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">Reply Accepted</div>
+    <div class="e-greet">Hello FieldWork Partners Ltd. team,</div>
+    <div class="e-ctx">Acme Research Co. has accepted your reply and you are now the designated implementing partner for this project. A partner project has been created on your account. Wait for the originator to publish orders, then import them to begin assigning visits to your checkers.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Deal Code</span><span class="e-val">DEAL-2024-034</span></div>
+      <div class="e-row"><span class="e-lbl">Project Code</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Post</span><span class="e-val">Mystery Shopping Q4 Kiev Region</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">Branches</span><span class="e-val">42 locations</span></div>
+      <div class="e-row"><span class="e-lbl">Originator</span><span class="e-val">Acme Research Co.</span></div>
+      <div class="e-row"><span class="e-lbl">Agreed On</span><span class="e-val">3 December 2026, 16:45</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">Open Project</a></div>
+    <div class="e-close">Wait for the originator to publish orders, then import them to begin fieldwork. Orders will typically arrive within 1–2 business days of deal confirmation.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>FieldWork Partners Ltd. · 8 Innovation Drive, Warsaw, Poland &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     06  pn_post_closed_declined
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p5">
+<div class="subj-bar"><span class="subj-icon">🔒</span><div><div class="subj-label">Subject</div><div class="subj-value">Opportunity filled: POST-2024-089 — Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">Opportunity No Longer Available</div>
+    <div class="e-greet">Hello Global Insights Group team,</div>
+    <div class="e-ctx">The post you replied to has been closed. The originator has agreed a deal with another partner. Your reply was reviewed and appreciated, but another company was selected for this project. No further action is needed on your side.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Post Code</span><span class="e-val">POST-2024-089</span></div>
+      <div class="e-row"><span class="e-lbl">Post Title</span><span class="e-val">Mystery Shopping Q4 Kiev Region</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Country</span><span class="e-val">Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Closed On</span><span class="e-val">3 December 2026</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">Browse Open Opportunities</a></div>
+    <div class="e-close">Thank you for your interest. New opportunities are posted regularly — browse the board for your next match.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Global Insights Group · 44 Research Avenue, Budapest, Hungary &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     07  pn_deal_message
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p6">
+<div class="subj-bar"><span class="subj-icon">✉️</span><div><div class="subj-label">Subject</div><div class="subj-value">New message on deal DEAL-2024-034 — Mystery Shopping Q4 Kiev Region</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#5c4ee5"></div>
+  <div class="e-body">
+    <div class="e-h1">New Message</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. sent you a message on deal DEAL-2024-034. This message may contain important details about the project scope, timeline, or requirements. Log in to read and respond at your earliest convenience.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Deal</span><span class="e-val">DEAL-2024-034 — Mystery Shopping Q4 Kiev Region</span></div>
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">From</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Sent</span><span class="e-val">4 December 2026, 09:14</span></div>
+      <div class="e-row"><span class="e-lbl">Message</span><span class="e-val normal">We've completed the branch mapping and checkers are assigned and ready to begin. We are expecting the first order batch to arrive by December 10. Please confirm if the questionnaire version MS-Banking-2024-v3 is final, or if there will be any further revisions before we start the visits.</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#5c4ee5">Open Conversation</a></div>
+    <div class="e-close">Log in to continue the conversation. The implementer is ready to begin and is awaiting your confirmation.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     08  pn_orders_published
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p7">
+<div class="subj-bar"><span class="subj-icon">📦</span><div><div class="subj-label">Subject</div><div class="subj-value">42 orders ready to import — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#5c4ee5"></div>
+  <div class="e-body">
+    <div class="e-h1">Orders Published</div>
+    <div class="e-greet">Hello FieldWork Partners Ltd. team,</div>
+    <div class="e-ctx">Acme Research Co. has published 42 new orders to project PROJ-2024-056. These orders are now ready for you to import into your fieldwork management system. Once imported, your team can begin assigning and executing visits according to the schedule below.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">Orders Published</span><span class="e-val">42</span></div>
+      <div class="e-row"><span class="e-lbl">Visit Window</span><span class="e-val">10 January 2027 – 31 January 2027</span></div>
+      <div class="e-row"><span class="e-lbl">Published On</span><span class="e-val">5 December 2026, 11:30</span></div>
+      <div class="e-row"><span class="e-lbl">Note</span><span class="e-val normal">Please prioritise branches in the Shevchenkivskyi district first — these are time-sensitive due to a client audit window. All 42 visits must be completed and reports submitted no later than January 31. Contact us if any branch is inaccessible.</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#5c4ee5">Import Orders</a></div>
+    <div class="e-close">Once imported, your team can begin assigning and executing the visits. Confirm the import so the originator knows fieldwork is underway.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>FieldWork Partners Ltd. · 8 Innovation Drive, Warsaw, Poland &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     09  pn_data_pushed
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p8">
+<div class="subj-bar"><span class="subj-icon">🔄</span><div><div class="subj-label">Subject</div><div class="subj-value">Project data updated — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#5c4ee5"></div>
+  <div class="e-body">
+    <div class="e-h1">Data Update</div>
+    <div class="e-greet">Hello FieldWork Partners Ltd. team,</div>
+    <div class="e-ctx">Acme Research Co. has pushed updated data to project PROJ-2024-056. The update includes changes to branches and the questionnaire that may affect your current assignments. Review all changes carefully and pause any pending visits until you have confirmed the updates.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3 → MS-Banking-2024-v4</span></div>
+      <div class="e-row"><span class="e-lbl">Includes</span><span class="e-val">Branches, Questionnaire</span></div>
+      <div class="e-row"><span class="e-lbl">Pushed On</span><span class="e-val">7 December 2026, 10:05</span></div>
+      <div class="e-row"><span class="e-lbl">Note</span><span class="e-val normal">3 branches removed from scope (IDs: BR-0041, BR-0042, BR-0043 — closed by client). Questionnaire revised: Section B updated with 2 new questions on staff behaviour at the counter (Q14, Q15 added). Please ensure all checkers are briefed on the new questions before proceeding with visits.</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#5c4ee5">Review Update</a></div>
+    <div class="e-close">Check all branch and questionnaire changes before dispatching any new assignments. Brief your checkers on the revised questionnaire version.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>FieldWork Partners Ltd. · 8 Innovation Drive, Warsaw, Poland &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     10  pn_import_confirmed
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p9">
+<div class="subj-bar"><span class="subj-icon">✅</span><div><div class="subj-label">Subject</div><div class="subj-value">Import confirmed: 42 orders active — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#5c4ee5"></div>
+  <div class="e-body">
+    <div class="e-h1">Import Confirmed</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. has confirmed the import and created 42 local orders in their system. The project is now fully active on the implementer's side and fieldwork is underway. You'll receive a notification as soon as the first batch of reviews is ready to pull.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">Implementer</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Orders Imported</span><span class="e-val">42</span></div>
+      <div class="e-row"><span class="e-lbl">Visit Window</span><span class="e-val">10 January 2027 – 31 January 2027</span></div>
+      <div class="e-row"><span class="e-lbl">Confirmed On</span><span class="e-val">6 December 2026, 09:47</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#5c4ee5">View Project</a></div>
+    <div class="e-close">Fieldwork is now underway. You'll receive a notification when reviews are ready to pull. Monitor progress in the project dashboard.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     11  pn_import_rejected
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p10">
+<div class="subj-bar"><span class="subj-icon">⚠️</span><div><div class="subj-label">Subject</div><div class="subj-value">⚠ Import rejected — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#c0392b"></div>
+  <div class="e-body">
+    <div class="e-h1">Import Rejected</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. was unable to import the latest batch for project PROJ-2024-056. The batch has been flagged with the reason below and no orders have been created on their side. Please review the feedback, correct the batch, and republish when ready.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Rejected By</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Rejected On</span><span class="e-val">6 December 2026, 11:22</span></div>
+      <div class="e-hl">
+        <div class="e-row"><span class="e-lbl">Reason</span><span class="e-val">The branch list contains 7 locations outside our coverage area — specifically branches BR-0038 through BR-0044 in Zaporizhzhia oblast. We do not have operational capacity in that region. Please remove these branches or reassign them to a local partner, then republish the corrected batch.</span></div>
+      </div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#c0392b">Review and Republish</a></div>
+    <div class="e-close">Review the reason above, correct the branch list, and republish when ready. The implementer will be notified immediately when the corrected batch is available.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     12  pn_reviews_pushed
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p11">
+<div class="subj-bar"><span class="subj-icon">📋</span><div><div class="subj-label">Subject</div><div class="subj-value">38 reviews ready to pull — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a7a4a"></div>
+  <div class="e-body">
+    <div class="e-h1">Reviews Ready</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. has completed 38 visits and pushed the reviews for project PROJ-2024-056. The reviews are now available to pull into your quality control workflow. Pull them at your earliest convenience to keep the project on schedule.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">From</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Reviews</span><span class="e-val">38</span></div>
+      <div class="e-row"><span class="e-lbl">Images</span><span class="e-val">214</span></div>
+      <div class="e-row"><span class="e-lbl">Review IDs</span><span class="e-val">REV-12801 – REV-12838</span></div>
+      <div class="e-row"><span class="e-lbl">Pushed On</span><span class="e-val">28 January 2027, 18:30</span></div>
+      <div class="e-row"><span class="e-lbl">Note</span><span class="e-val normal">All 38 visits were completed within the agreed window. Photo quality was checked internally before push. 4 remaining orders (REV-12839 to REV-12842) are still in progress and will be pushed in the next batch by February 2.</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a7a4a">Pull Reviews</a></div>
+    <div class="e-close">Pull the reviews to begin quality control. The implementer is expecting feedback within 5 business days per your SLA.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     13  pn_correction_pushed
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p12">
+<div class="subj-bar"><span class="subj-icon">🔁</span><div><div class="subj-label">Subject</div><div class="subj-value">5 corrected reviews ready to pull — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a7a4a"></div>
+  <div class="e-body">
+    <div class="e-h1">Corrections Ready</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">FieldWork Partners Ltd. has addressed your feedback and pushed 5 corrected reviews for project PROJ-2024-056. The corrected submissions are now available to pull and re-evaluate. Please complete the QC review and confirm whether the corrections meet your standards.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">From</span><span class="e-val">FieldWork Partners Ltd.</span></div>
+      <div class="e-row"><span class="e-lbl">Corrections</span><span class="e-val">5</span></div>
+      <div class="e-row"><span class="e-lbl">Review IDs</span><span class="e-val">REV-12807, REV-12814, REV-12819, REV-12825, REV-12831</span></div>
+      <div class="e-row"><span class="e-lbl">Pushed On</span><span class="e-val">3 February 2027, 14:15</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a7a4a">Pull Corrected Reviews</a></div>
+    <div class="e-close">Pull and re-run quality control on the corrected submissions. If further issues are found, you can return them again up to the maximum allowed returns.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     14  pn_reviews_pulled
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p13">
+<div class="subj-bar"><span class="subj-icon">⬇️</span><div><div class="subj-label">Subject</div><div class="subj-value">Your reviews have been pulled — PROJ-2024-056</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a7a4a"></div>
+  <div class="e-body">
+    <div class="e-h1">Reviews Pulled</div>
+    <div class="e-greet">Hello FieldWork Partners Ltd. team,</div>
+    <div class="e-ctx">Acme Research Co. has successfully downloaded your reviews and images for project PROJ-2024-056. The transfer is complete and all submitted files have been received on the originator's side. Quality control is now underway — you'll hear back if any reviews need correction.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">Pulled By</span><span class="e-val">Acme Research Co.</span></div>
+      <div class="e-row"><span class="e-lbl">Reviews</span><span class="e-val">38</span></div>
+      <div class="e-row"><span class="e-lbl">Images</span><span class="e-val">214</span></div>
+      <div class="e-row"><span class="e-lbl">Review IDs</span><span class="e-val">REV-12801 – REV-12838</span></div>
+      <div class="e-row"><span class="e-lbl">Pulled On</span><span class="e-val">30 January 2027, 10:22</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a7a4a">View Project</a></div>
+    <div class="e-close">Quality control is now underway on the originator's side. You'll hear back if any reviews require correction. The QC period typically takes 3–5 business days.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>FieldWork Partners Ltd. · 8 Innovation Drive, Warsaw, Poland &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     15  pn_review_returned
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p14">
+<div class="subj-bar"><span class="subj-icon">⚠️</span><div><div class="subj-label">Subject</div><div class="subj-value">⚠ Review returned for correction — PROJ-2024-056 #Order12847</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#c0392b"></div>
+  <div class="e-body">
+    <div class="e-h1">Review Returned</div>
+    <div class="e-greet">Hello FieldWork Partners Ltd. team,</div>
+    <div class="e-ctx">Acme Research Co. has returned order #12847 from project PROJ-2024-056 for correction. The review did not meet the required quality standards — the reason and flagged questions are listed below. Please correct the issues and push the updated review as soon as possible.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Project</span><span class="e-val">PROJ-2024-056</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Central Bank of Ukraine</span></div>
+      <div class="e-row"><span class="e-lbl">Questionnaire</span><span class="e-val">MS-Banking-2024-v3</span></div>
+      <div class="e-row"><span class="e-lbl">Order</span><span class="e-val">#12847</span></div>
+      <div class="e-row"><span class="e-lbl">Review ID</span><span class="e-val">REV-12819</span></div>
+      <div class="e-row"><span class="e-lbl">Branch</span><span class="e-val">BR-0019 — Khreschatyk Street, Kiev</span></div>
+      <div class="e-row"><span class="e-lbl">Returned By</span><span class="e-val">Acme Research Co.</span></div>
+      <div class="e-row"><span class="e-lbl">Return #</span><span class="e-val">1 / 3</span></div>
+      <div class="e-row"><span class="e-lbl">Returned On</span><span class="e-val">2 February 2027, 09:55</span></div>
+      <div class="e-hl">
+        <div class="e-row"><span class="e-lbl">Reason</span><span class="e-val">Photos are blurry and do not clearly show the product display area as required by the client brief. The checklist response for Q7 (product visibility score) is marked 5/5 but the photo evidence shows an empty display shelf with no products. This is a critical inconsistency that must be resolved before the review can be accepted.</span></div>
+      </div>
+    </div>
+    <div class="e-extra">
+      <p class="e-extra-title">Flagged Questions</p>
+      <ul>
+        <li><strong>Q7</strong> — Photo evidence does not match the checklist response (marked 5/5, shelf appears empty)</li>
+        <li><strong>Q12</strong> — Staff name field left blank; this is a mandatory field per client requirements</li>
+      </ul>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#c0392b">Correct and Resubmit</a></div>
+    <div class="e-close">Correct the issues above and push the updated review. This is return 1 of 3 allowed — after 3 returns the review will be permanently rejected.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>FieldWork Partners Ltd. · 8 Innovation Drive, Warsaw, Poland &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     16  pn_post_expired
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="p15">
+<div class="subj-bar"><span class="subj-icon">🕐</span><div><div class="subj-label">Subject</div><div class="subj-value">Your post has been automatically closed — POST-2024-091</div></div></div>
+<div class="e-wrap"><div class="e-cont">
+  <div class="e-header"><span class="e-logo">Checker Partner Network</span></div>
+  <div class="e-accent" style="background:#1a56db"></div>
+  <div class="e-body">
+    <div class="e-h1">Post Automatically Closed</div>
+    <div class="e-greet">Hello Acme Research Co. team,</div>
+    <div class="e-ctx">Post POST-2024-091 has been automatically closed by the system because the closing date has passed and no deal was agreed. If the fieldwork is still needed, you can create a new post with an updated closing date — any replies that were submitted are still visible in your post history.</div>
+    <div class="e-data">
+      <div class="e-row"><span class="e-lbl">Post Code</span><span class="e-val">POST-2024-091</span></div>
+      <div class="e-row"><span class="e-lbl">Post Title</span><span class="e-val">Retail Audit Central Poland Q1 2027</span></div>
+      <div class="e-row"><span class="e-lbl">Client</span><span class="e-val">Żabka Poland Sp. z o.o.</span></div>
+      <div class="e-row"><span class="e-lbl">Country</span><span class="e-val">Poland</span></div>
+      <div class="e-row"><span class="e-lbl">Replies Received</span><span class="e-val">3</span></div>
+      <div class="e-row"><span class="e-lbl">Closing Date</span><span class="e-val">3 December 2026</span></div>
+      <div class="e-row"><span class="e-lbl">Reason</span><span class="e-val">Closing date passed with no deal created</span></div>
+    </div>
+    <div class="e-cta"><a href="#" style="background:#1a56db">Post a New Opportunity</a></div>
+    <div class="e-close">If you still need a fieldwork partner, you can create a new post at any time. Consider extending the closing date and reviewing the 3 existing replies before reposting.</div>
+  </div>
+  <div class="e-spacer"></div>
+  <div class="e-foot">
+    <p>This is an automated notification from the Checker Partner Network.</p>
+    <p>Acme Research Co. · 12 Business Park, Kiev, Ukraine &nbsp;<span class="sep">·</span>&nbsp; <a href="#">Help &amp; Support</a></p>
+  </div>
+</div></div>
+</div>
+
+  </div><!-- /preview-wrap -->
+</main>
+
+<script>
+const meta=[
+  {name:'New Opportunity Posted',    code:'pn_new_post',             badge:'Opportunity',  bc:'b-blue',   dir:'Originator → All Implementers'},
+  {name:'New Reply on Post',         code:'pn_new_reply',            badge:'Opportunity',  bc:'b-blue',   dir:'Implementer → Originator'},
+  {name:'Message on Post Thread',    code:'pn_new_message',          badge:'Opportunity',  bc:'b-blue',   dir:'Either party → Other'},
+  {name:'Deal Agreed → Originator',  code:'pn_deal_agreed_orig',     badge:'Opportunity',  bc:'b-blue',   dir:'System → Originator'},
+  {name:'Deal Agreed → Implementer', code:'pn_deal_agreed_impl',     badge:'Opportunity',  bc:'b-blue',   dir:'System → Implementer'},
+  {name:'Post Closed (Declined)',    code:'pn_post_closed_declined', badge:'Opportunity',  bc:'b-blue',   dir:'System → Declined Bidders'},
+  {name:'Message on Deal Thread',    code:'pn_deal_message',         badge:'Operations',   bc:'b-indigo', dir:'Either party → Other'},
+  {name:'Orders Published',          code:'pn_orders_published',     badge:'Operations',   bc:'b-indigo', dir:'Originator → Implementer'},
+  {name:'Data Pushed',               code:'pn_data_pushed',          badge:'Operations',   bc:'b-indigo', dir:'Originator → Implementer'},
+  {name:'Import Confirmed',          code:'pn_import_confirmed',     badge:'Operations',   bc:'b-indigo', dir:'Implementer → Originator'},
+  {name:'Import Rejected',           code:'pn_import_rejected',      badge:'Attention',    bc:'b-red',    dir:'Implementer → Originator'},
+  {name:'Reviews Pushed',            code:'pn_reviews_pushed',       badge:'Review Cycle', bc:'b-green',  dir:'Implementer → Originator'},
+  {name:'Corrected Reviews Pushed',  code:'pn_correction_pushed',    badge:'Review Cycle', bc:'b-green',  dir:'Implementer → Originator'},
+  {name:'Reviews Pulled',            code:'pn_reviews_pulled',       badge:'Review Cycle', bc:'b-green',  dir:'Originator → Implementer'},
+  {name:'Review Returned',           code:'pn_review_returned',      badge:'Attention',    bc:'b-red',    dir:'Originator → Implementer'},
+  {name:'Post Auto-Closed',          code:'pn_post_expired',         badge:'System',       bc:'b-blue',   dir:'System → Originator'},
+];
+let cur=0;
+function show(i,el){
+  document.getElementById('p'+cur).classList.remove('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('p'+i).classList.add('active');
+  el.classList.add('active');
+  cur=i;
+  const m=meta[i];
+  document.getElementById('tb-name').textContent=m.name;
+  document.getElementById('tb-code').textContent=m.code;
+  const b=document.getElementById('tb-badge');
+  b.textContent=m.badge; b.className='toolbar-badge '+m.bc;
+  document.getElementById('tb-dir').textContent=m.dir;
+  document.querySelector('.preview-wrap').scrollTop=0;
+}
+</script>
+</body>
+</html>
